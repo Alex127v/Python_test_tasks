@@ -11,15 +11,15 @@ def first_last_ind(lst: list[int], target: int)->list[int]:
     
     if not lst: # Пустой список это False
         return [-1, -1]
-    
+        
     sort_lst = sorted(lst)   
     
     first_ind = bisect.bisect_left(sort_lst, target)    
-    last_ind = bisect.bisect_right(sort_lst, target) # Тут нужо -1 т.к. получаем крайний индекс вставки
-    if first_ind <= last_ind:     # Если цели нет - не выполнится, а пустой мы проверили ранее.
-        return [first_ind, last_ind]  # Если цель однавернет одиаковый индекс
-    else:
+    last_ind = bisect.bisect_right(sort_lst, target) 
+    if first_ind == last_ind:     # Если цели нет тогда индексы право и лево будут равны
         return [-1, -1]
+      
+    return [first_ind, last_ind - 1] # Тут нужо -1 т.к. получаем крайний индекс вставки
     
 if __name__ == '__main__':
     assert first_last_ind(lst_1, 2) == [0, 2]
